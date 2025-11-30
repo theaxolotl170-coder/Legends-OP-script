@@ -1,0 +1,81 @@
+--// Load Orion Library
+local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/jensonhirst/Orion/main/source"))()
+
+--// Create Window
+local Window = OrionLib:MakeWindow({
+    Name = "Legends Of Speed Script",
+    HidePremium = false,
+    SaveConfig = true,
+    ConfigFolder = "ExampleConfig"
+})
+
+--// Create Tab
+local Tab = Window:MakeTab({
+    Name = "Auto",
+    Icon = "rbxassetid://4483345998",
+    PremiumOnly = false
+})
+
+--// Section
+local Section = Tab:AddSection({
+    Name = "Main Controls"
+})
+
+--// Notification
+OrionLib:MakeNotification({
+	Name = "Loaded!",
+	Content = "Your UI has successfully loaded.",
+	Image = "rbxassetid://4483345998",
+	Time = 4
+})
+
+----------------------------------------------------------------
+-- LOOP LOGIC
+----------------------------------------------------------------
+
+local orbEvent = game:GetService("ReplicatedStorage").rEvents.orbEvent
+local loopRunning = false
+
+local function startLoop()
+	loopRunning = true
+	
+	task.spawn(function()
+		while loopRunning do
+			-- Fire Red Orb
+			orbEvent:FireServer("collectOrb", "Red Orb", "City")
+			
+			-- Fire Gem
+			orbEvent:FireServer("collectOrb", "Gem", "City")
+
+			task.wait(0.1) -- loop speed
+		end
+	end)
+end
+
+local function stopLoop()
+	loopRunning = false
+end
+
+----------------------------------------------------------------
+-- BUTTONS
+----------------------------------------------------------------
+
+Tab:AddButton({
+	Name = "Start Step & Gem Generator",
+	Callback = function()
+		if not loopRunning then
+			startLoop()
+		end
+	end    
+})
+
+Tab:AddButton({
+	Name = "Stop Generator",
+	Callback = function()
+		stopLoop()
+	end    
+})
+
+----------------------------------------------------------------
+OrionLib:Init()
+----------------------------------------------------------------
